@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tâm Như Studio | Video chuyển đổi cho chuyên gia cá nhân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+--ivory: #F7F4EE; --ivory-2: #EFE9DE;
+--blue: #B8CFE2; --blue-deep: #4A7FB0; --blue-darker: #2E4A6E;
+--navy: #2E4A6E; --navy-medium: #4A7FB0;
+--charcoal: #2A2D33; --charcoal-soft: #4A4E57;
+--gray: #8B8F99;
+--coral: #E89579; --coral-deep: #D67456;
+--white: #FFFFFF;
+--shadow: 0 10px 40px rgba(42, 45, 51, 0.08);
+--shadow-strong: 0 20px 60px rgba(42, 45, 51, 0.15);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+background: var(--ivory); color: var(--charcoal);
+line-height: 1.6; overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+position: fixed; top: 0; left: 0; right: 0;
+padding: 18px 5%;
+display: flex; justify-content: space-between; align-items: center;
+background: rgba(247, 244, 238, 0.85);
+backdrop-filter: blur(20px);
+z-index: 100;
+border-bottom: 1px solid rgba(42, 45, 51, 0.06);
+}
+.logo { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; color: var(--charcoal); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+color: var(--charcoal-soft); text-decoration: none;
+font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
+transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--navy); }
+.nav-cta {
+background: var(--coral-deep); color: white;
+padding: 10px 20px; border-radius: 100px;
+font-size: 14px; font-weight: 500; text-decoration: none;
+letter-spacing: -0.01em; transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--charcoal); color: var(--ivory); transform: translateY(-1px); }
+@media (max-width: 900px) { .nav-links { display: none; } }
+
+/* HERO */
+.hero {
+min-height: 100vh;
+display: flex; align-items: center;
+padding: 140px 5% 100px;
+position: relative; overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hero-blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45; }
+.hero-blob.one { width: 550px; height: 550px; background: var(--blue); top: -120px; right: -100px; }
+.hero-blob.two { width: 420px; height: 420px; background: var(--coral); bottom: -80px; left: -120px; }
+.hero-blob.three { width: 300px; height: 300px; background: var(--blue-deep); top: 40%; left: 30%; opacity: 0.2; }
+
+.hero-content {
+position: relative; z-index: 3;
+max-width: 1200px; margin: 0 auto;
+display: grid; grid-template-columns: 1.3fr 1fr;
+gap: 60px; align-items: center;
+}
+@media (max-width: 900px) { .hero-content { grid-template-columns: 1fr; } }
+
+.hero-tag {
+display: inline-flex; align-items: center; gap: 10px;
+background: rgba(168, 197, 224, 0.2);
+padding: 8px 16px; border-radius: 100px;
+font-size: 13px; font-weight: 500; letter-spacing: -0.01em;
+color: var(--blue-darker); margin-bottom: 28px;
+}
+.hero-tag .dot {
+width: 6px; height: 6px; background: var(--coral); border-radius: 50%;
+}
+
+h1.hero-title {
+font-size: clamp(2.3rem, 5vw, 4.2rem);
+font-weight: 800; line-height: 1.05;
+letter-spacing: -0.04em;
+margin-bottom: 28px; color: var(--charcoal);
+}
+.hero-title .accent { color: var(--navy); }
+
+.hero-sub {
+font-size: 18px; font-weight: 400; letter-spacing: -0.01em;
+color: var(--charcoal-soft);
+margin-bottom: 24px; max-width: 540px;
+}
+.hero-notice {
+display: inline-flex; align-items: center; gap: 10px;
+padding: 12px 22px;
+background: rgba(42,45,51,0.07);
+border-radius: 100px;
+font-size: 16px; font-weight: 700;
+color: var(--charcoal);
+margin-bottom: 32px;
+letter-spacing: -0.015em;
+}
+
+.hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn-primary {
+background: var(--coral-deep); color: white;
+padding: 16px 32px; border-radius: 100px;
+font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+text-decoration: none; border: none;
+display: inline-flex; align-items: center; gap: 10px;
+cursor: pointer; transition: all 0.3s;
+}
+.btn-primary:hover { background: var(--charcoal); color: var(--ivory); transform: translateY(-2px); }
+
+.btn-ghost {
+background: transparent; color: var(--charcoal);
+padding: 16px 28px; border-radius: 100px;
+font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+text-decoration: none;
+border: 1.5px solid var(--charcoal);
+display: inline-flex; align-items: center; gap: 8px;
+cursor: pointer; transition: all 0.3s;
+}
+.btn-ghost:hover { background: var(--charcoal); color: var(--ivory); }
+
+.hero-visual {
+position: relative; aspect-ratio: 4/5;
+}
+.hero-card {
+position: absolute; background: var(--white);
+border-radius: 24px; box-shadow: var(--shadow);
+}
+.hero-card.main {
+inset: 0;
+background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);
+overflow: hidden;
+display: flex; align-items: center; justify-content: center;
+}
+.play-circle {
+width: 90px; height: 90px;
+background: rgba(255,255,255,0.95);
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+}
+.play-triangle {
+width: 0; height: 0;
+border-left: 20px solid var(--charcoal);
+border-top: 12px solid transparent;
+border-bottom: 12px solid transparent;
+margin-left: 6px;
+}
+.hero-card.small-1 {
+width: 120px; height: 160px;
+bottom: -20px; left: -30px;
+background: var(--coral);
+display: flex; align-items: center; justify-content: center;
+font-size: 40px;
+}
+.hero-card.small-2 {
+width: 160px; padding: 18px;
+top: 20px; right: -30px;
+background: var(--white);
+}
+.hero-card.small-2 .label { font-size: 11px; color: var(--gray); margin-bottom: 4px; font-weight: 500; }
+.hero-card.small-2 .value { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+
+/* SECTION BASE */
+section { padding: 100px 5%; }
+.container { max-width: 1200px; margin: 0 auto; }
+
+.section-label {
+display: inline-flex; align-items: center; gap: 10px;
+font-size: 12px; font-weight: 600;
+text-transform: uppercase; letter-spacing: 0.15em;
+color: var(--navy); margin-bottom: 16px;
+}
+.section-label::before {
+content: ''; width: 24px; height: 1px;
+background: var(--navy);
+}
+
+h2 {
+font-size: clamp(2rem, 4vw, 3rem);
+font-weight: 700; line-height: 1.1;
+letter-spacing: -0.035em;
+margin-bottom: 20px; max-width: 720px;
+color: var(--charcoal);
+}
+
+.section-sub {
+font-size: 18px; font-weight: 400;
+letter-spacing: -0.01em; color: var(--charcoal-soft);
+max-width: 640px; margin-bottom: 60px;
+}
+
+/* PORTFOLIO */
+.portfolio { background: var(--ivory-2); }
+.portfolio-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+.filter-chip {
+padding: 10px 20px;
+background: var(--white);
+border: 1.5px solid rgba(42,45,51,0.1);
+border-radius: 100px;
+font-size: 13px; font-weight: 500;
+cursor: pointer; transition: all 0.25s;
+user-select: none;
+}
+.filter-chip:hover { border-color: var(--navy); }
+.filter-chip.active { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+
+.portfolio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.portfolio-grid.horizontal { grid-template-columns: repeat(2, 1fr); max-width: 920px; margin-left: auto; margin-right: auto; }
+@media (max-width: 1000px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .portfolio-grid, .portfolio-grid.horizontal { grid-template-columns: 1fr; } }
+
+.portfolio-item {
+background: var(--charcoal);
+border-radius: 16px; overflow: hidden;
+position: relative; cursor: pointer;
+transition: all 0.4s;
+display: flex; align-items: center; justify-content: center;
+}
+.portfolio-item.vertical { aspect-ratio: 9/16; }
+.portfolio-item.horizontal { aspect-ratio: 16/9; }
+.portfolio-item:hover { transform: scale(1.02); box-shadow: var(--shadow-strong); }
+.portfolio-thumb {
+width: 100%; height: 100%;
+background-size: cover; background-position: center;
+position: relative;
+}
+.portfolio-thumb::after {
+content: ''; position: absolute; inset: 0;
+background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0) 55%);
+}
+.portfolio-caption {
+position: absolute; bottom: 0; left: 0; right: 0;
+padding: 16px 18px; color: white; z-index: 2;
+}
+.portfolio-caption .label {
+font-size: 10px; opacity: 0.85; font-weight: 500;
+text-transform: uppercase; letter-spacing: 0.1em;
+margin-bottom: 4px;
+}
+.portfolio-caption .title {
+font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
+}
+.portfolio-play-btn {
+position: absolute; top: 50%; left: 50%;
+width: 60px; height: 60px; border-radius: 50%;
+background: rgba(255,255,255,0.95); color: var(--charcoal);
+display: flex; align-items: center; justify-content: center;
+font-size: 22px; transform: translate(-50%, -50%);
+opacity: 0.9; transition: all 0.3s;
+z-index: 2;
+}
+.portfolio-item:hover .portfolio-play-btn {
+transform: translate(-50%, -50%) scale(1.12);
+background: var(--navy); color: white;
+}
+
+/* Video Modal */
+.video-modal {
+position: fixed; inset: 0;
+background: rgba(0,0,0,0.92);
+display: flex; align-items: center; justify-content: center;
+z-index: 1000; opacity: 0; pointer-events: none;
+transition: opacity 0.3s;
+padding: 40px 20px;
+}
+.video-modal.active { opacity: 1; pointer-events: auto; }
+.video-modal-close {
+position: absolute; top: 20px; right: 24px;
+color: white; font-size: 40px; cursor: pointer;
+width: 44px; height: 44px; line-height: 1;
+display: flex; align-items: center; justify-content: center;
+z-index: 1001;
+background: none; border: none; font-weight: 300;
+}
+.video-modal-content {
+width: 100%; max-width: 960px;
+aspect-ratio: 16/9;
+background: black; border-radius: 12px; overflow: hidden;
+}
+.video-modal-content.vertical { aspect-ratio: 9/16; max-width: 420px; }
+.video-modal-content iframe { width: 100%; height: 100%; border: none; display: block; }
+
+/* SERVICES - 1 COLUMN */
+.services { background: var(--ivory); }
+
+.services-single {
+max-width: 560px;
+margin: 0 auto;
+}
+.service-column {
+background: var(--charcoal);
+color: var(--ivory);
+border: 1px solid var(--charcoal);
+border-radius: 24px;
+padding: 48px 36px;
+position: relative;
+transition: all 0.3s;
+}
+.service-column:hover { transform: translateY(-4px); box-shadow: var(--shadow-strong); }
+
+.service-name {
+font-size: 15px; font-weight: 600;
+letter-spacing: 0.02em;
+color: var(--coral); margin-bottom: 8px;
+text-transform: uppercase;
+}
+
+.service-price-big {
+font-size: 48px; font-weight: 800;
+letter-spacing: -0.03em;
+color: var(--ivory);
+margin-bottom: 6px; line-height: 1;
+}
+.service-price-unit {
+font-size: 14px; color: rgba(247,244,238,0.6);
+font-weight: 400; margin-bottom: 20px;
+}
+
+.service-price-note {
+font-size: 13px; color: rgba(247,244,238,0.85);
+font-weight: 400;
+line-height: 1.6;
+margin-bottom: 28px;
+padding: 14px 16px;
+background: rgba(255,255,255,0.05);
+border-radius: 10px;
+border-left: 3px solid var(--coral);
+}
+.service-price-note strong { color: var(--coral); display: block; margin-bottom: 6px; }
+
+.service-divider {
+height: 1px; background: rgba(255,255,255,0.1);
+margin: 0 -36px 24px;
+}
+
+.feature-row {
+display: flex; align-items: flex-start; gap: 12px;
+padding: 12px 0;
+font-size: 14px;
+border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.feature-row:last-of-type { border-bottom: none; }
+.feature-icon {
+width: 22px; height: 22px; border-radius: 50%;
+flex-shrink: 0; margin-top: 1px;
+display: flex; align-items: center; justify-content: center;
+font-size: 12px; font-weight: 700;
+background: rgba(74,127,176,0.3); color: var(--blue);
+}
+.feature-text { flex: 1; font-weight: 400; color: rgba(247,244,238,0.9); }
+.feature-text strong { font-weight: 600; color: var(--ivory); }
+
+.service-cta { margin-top: 28px; }
+.service-cta button {
+width: 100%;
+padding: 16px;
+border-radius: 100px;
+border: none;
+font-family: inherit;
+font-size: 15px; font-weight: 600;
+cursor: pointer;
+transition: all 0.3s;
+background: var(--coral); color: white;
+}
+.service-cta button:hover { background: var(--ivory); color: var(--charcoal); }
+
+.services-note {
+text-align: center;
+margin-top: 32px;
+font-size: 14px;
+color: var(--gray);
+font-style: italic;
+max-width: 820px; margin-left: auto; margin-right: auto;
+}
+.services-note strong { color: var(--charcoal-soft); font-weight: 600; font-style: normal; }
+
+/* QUY TRÌNH */
+.process { background: var(--ivory-2); }
+.process-timeline {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 24px;
+}
+@media (max-width: 900px) { .process-timeline { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .process-timeline { grid-template-columns: 1fr; } }
+
+.process-step {
+background: var(--white);
+border-radius: 20px;
+padding: 28px;
+border: 1px solid rgba(42,45,51,0.06);
+transition: all 0.3s;
+}
+.process-step:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--navy); }
+
+.step-num {
+width: 40px; height: 40px;
+border-radius: 12px;
+background: var(--charcoal);
+color: var(--ivory);
+display: flex; align-items: center; justify-content: center;
+font-size: 16px; font-weight: 700;
+margin-bottom: 16px;
+}
+.step-title {
+font-size: 15px; font-weight: 700;
+letter-spacing: -0.02em;
+margin-bottom: 8px;
+line-height: 1.3;
+}
+.step-desc {
+font-size: 13px; color: var(--charcoal-soft);
+line-height: 1.55;
+}
+.step-time {
+display: inline-block;
+margin-top: 12px;
+font-size: 11px; font-weight: 500;
+color: var(--navy);
+background: rgba(46,74,110,0.08);
+padding: 3px 10px; border-radius: 100px;
+}
+
+/* COMMITMENTS */
+.commits { background: var(--ivory); }
+.commits-grid {
+display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+max-width: 960px; margin: 0 auto;
+}
+@media (max-width: 800px) { .commits-grid { grid-template-columns: 1fr; } }
+
+.commit-card {
+background: var(--white);
+border-radius: 24px;
+padding: 40px 36px;
+border: 1px solid rgba(42,45,51,0.06);
+transition: all 0.3s;
+}
+.commit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-strong); border-color: var(--navy); }
+
+.commit-icon {
+width: 60px; height: 60px;
+border-radius: 16px;
+background: linear-gradient(135deg, var(--navy-medium), var(--navy));
+color: white;
+display: flex; align-items: center; justify-content: center;
+font-size: 26px;
+margin-bottom: 24px;
+}
+.commit-title {
+font-size: 22px; font-weight: 700;
+letter-spacing: -0.03em;
+margin-bottom: 12px;
+line-height: 1.2;
+}
+.commit-desc {
+font-size: 15px; color: var(--charcoal-soft);
+line-height: 1.65;
+}
+
+/* ABOUT */
+.about { background: var(--charcoal); color: var(--ivory); }
+.about .section-label { color: var(--navy-medium); }
+.about .section-label::before { background: var(--navy-medium); }
+.about h2 { color: var(--ivory); }
+.about .section-sub { color: rgba(247,244,238,0.7); }
+
+.about-wrap {
+display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px;
+align-items: center;
+}
+@media (max-width: 800px) { .about-wrap { grid-template-columns: 1fr; } }
+
+.about-photo {
+aspect-ratio: 678/1000;
+background: linear-gradient(135deg, var(--charcoal-soft), var(--charcoal));
+border-radius: 24px;
+position: relative; overflow: hidden;
+box-shadow: 0 20px 60px rgba(42, 45, 51, 0.3);
+}
+.about-photo img {
+width: 100%; height: 100%;
+object-fit: cover; display: block;
+}
+
+.about-content p {
+font-size: 16px;
+color: rgba(247,244,238,0.85);
+line-height: 1.75;
+margin-bottom: 18px;
+}
+.about-signoff {
+margin-top: 28px;
+font-weight: 600; font-size: 18px; letter-spacing: -0.02em;
+color: var(--navy-medium);
+}
+
+/* FAQ */
+.faq { background: var(--ivory-2); position: relative; overflow: hidden; }
+
+.faq-list { max-width: 820px; margin: 0 auto; }
+.faq-item {
+background: var(--white);
+border-radius: 20px;
+margin-bottom: 14px;
+border: 1px solid rgba(42,45,51,0.06);
+overflow: hidden;
+transition: all 0.4s;
+}
+.faq-item:hover {
+border-color: rgba(46,74,110,0.35);
+transform: translateY(-2px);
+}
+.faq-item.open {
+box-shadow: var(--shadow-strong);
+border-color: var(--navy);
+}
+.faq-q {
+padding: 20px 24px;
+cursor: pointer;
+display: flex; align-items: center;
+gap: 16px;
+user-select: none;
+}
+.faq-icon {
+width: 46px; height: 46px; border-radius: 14px;
+background: var(--ivory-2);
+display: flex; align-items: center; justify-content: center;
+font-size: 22px;
+flex-shrink: 0;
+}
+.faq-item.open .faq-icon {
+background: linear-gradient(135deg, var(--navy-medium), var(--navy));
+}
+.faq-q-text {
+flex: 1;
+font-size: 15px; font-weight: 600;
+letter-spacing: -0.02em;
+color: var(--charcoal);
+line-height: 1.4;
+}
+.faq-plus {
+width: 32px; height: 32px; border-radius: 50%;
+background: var(--ivory-2);
+display: flex; align-items: center; justify-content: center;
+font-size: 22px; font-weight: 300;
+color: var(--charcoal);
+flex-shrink: 0;
+transition: all 0.4s;
+}
+.faq-item.open .faq-plus {
+transform: rotate(135deg);
+background: var(--navy);
+color: white;
+}
+.faq-a {
+max-height: 0; overflow: hidden;
+transition: max-height 0.5s;
+}
+.faq-a-inner {
+padding: 0 24px 24px 86px;
+font-size: 14px;
+color: var(--charcoal-soft);
+line-height: 1.75;
+}
+.faq-item.open .faq-a { max-height: 600px; }
+@media (max-width: 500px) {
+.faq-a-inner { padding: 0 24px 24px; }
+}
+
+/* CONTACT */
+.contact { background: var(--ivory); }
+.contact-wrap {
+display: grid; grid-template-columns: 1fr 1fr;
+gap: 32px; align-items: start;
+margin-top: 48px;
+}
+@media (max-width: 900px) { .contact-wrap { grid-template-columns: 1fr; } }
+
+.contact-side {
+background: var(--white);
+border: 1px solid rgba(42,45,51,0.06);
+border-radius: 24px;
+padding: 36px;
+transition: all 0.3s;
+}
+.contact-side:hover { box-shadow: var(--shadow); }
+
+.side-badge {
+display: inline-flex; align-items: center; gap: 8px;
+background: rgba(168,197,224,0.2);
+color: var(--blue-darker);
+padding: 6px 14px; border-radius: 100px;
+font-size: 12px; font-weight: 600;
+margin-bottom: 16px;
+}
+.side-badge.coral {
+background: rgba(214,116,86,0.12);
+color: var(--coral-deep);
+}
+.side-title {
+font-size: 24px; font-weight: 700;
+letter-spacing: -0.03em;
+margin-bottom: 8px;
+}
+.side-sub {
+font-size: 14px; color: var(--charcoal-soft);
+margin-bottom: 28px;
+line-height: 1.6;
+}
+
+.contact-channels { display: flex; flex-direction: column; gap: 12px; }
+.contact-channel {
+display: flex; align-items: center; gap: 16px;
+padding: 18px 22px; background: var(--ivory);
+border-radius: 16px;
+text-decoration: none; color: var(--charcoal);
+transition: all 0.3s;
+border: 1px solid rgba(42,45,51,0.06);
+}
+.contact-channel:hover { border-color: var(--navy); transform: translateX(4px); }
+.channel-icon {
+width: 44px; height: 44px; border-radius: 12px;
+display: flex; align-items: center; justify-content: center;
+font-size: 18px; font-weight: 700; flex-shrink: 0;
+}
+.channel-icon.zalo { background: #E3F0FF; color: #0068FF; }
+.channel-icon.messenger { background: linear-gradient(135deg, #00C6FF, #0068FF); color: white; }
+.channel-info .label { font-size: 12px; color: var(--gray); font-weight: 500; }
+.channel-info .value { font-size: 15px; font-weight: 600; }
+
+.contact-form { padding: 0; }
+.form-field { margin-bottom: 18px; }
+.form-field label {
+display: block; font-size: 13px; font-weight: 600;
+color: var(--charcoal); margin-bottom: 8px;
+}
+.form-field input, .form-field textarea, .form-field select {
+width: 100%; padding: 13px 16px;
+border: 1px solid rgba(42, 45, 51, 0.12);
+border-radius: 12px; font-family: inherit;
+font-size: 15px; font-weight: 400;
+color: var(--charcoal); background: var(--ivory);
+transition: all 0.2s;
+}
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus {
+outline: none; border-color: var(--navy); background: white;
+box-shadow: 0 0 0 4px rgba(46, 74, 110, 0.1);
+}
+.form-field textarea { min-height: 90px; resize: vertical; }
+
+.form-submit {
+width: 100%; background: var(--coral-deep); color: white;
+padding: 16px; border-radius: 100px; border: none;
+font-family: inherit;
+font-size: 15px; font-weight: 600;
+cursor: pointer; transition: all 0.3s;
+margin-top: 8px;
+}
+.form-submit:hover { background: var(--charcoal); color: var(--ivory); }
+
+/* FOOTER */
+footer {
+background: var(--charcoal); color: rgba(247,244,238,0.6);
+padding: 40px 5%; text-align: center;
+font-size: 13px; font-weight: 400;
+}
+footer .logo { color: var(--ivory); margin-bottom: 12px; font-size: 20px; }
+
+/* TOAST */
+.toast {
+position: fixed; bottom: 100px; left: 50%;
+transform: translateX(-50%) translateY(20px);
+background: var(--charcoal); color: var(--ivory);
+padding: 14px 24px; border-radius: 100px;
+font-size: 14px; font-weight: 500;
+box-shadow: var(--shadow-strong);
+opacity: 0; pointer-events: none;
+transition: all 0.3s;
+z-index: 300;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ========== CHATBOT ========== */
+.chatbot-widget {
+position: fixed; bottom: 24px; right: 24px;
+z-index: 100;
+}
+.chatbot-bubble {
+width: 64px; height: 64px; border-radius: 50%;
+background: var(--navy); color: white;
+display: flex; align-items: center; justify-content: center;
+cursor: pointer; border: none;
+box-shadow: 0 10px 30px rgba(46,74,110,0.4);
+transition: all 0.3s;
+position: relative;
+}
+.chatbot-bubble:hover { transform: scale(1.05); background: var(--navy-medium); }
+.chatbot-bubble svg { width: 28px; height: 28px; }
+.chatbot-bubble::after {
+content: ''; position: absolute; inset: 0;
+border-radius: 50%; border: 2px solid var(--navy);
+opacity: 0.3;
+animation: chatPulse 2.5s infinite;
+}
+@keyframes chatPulse {
+0% { transform: scale(1); opacity: 0.4; }
+100% { transform: scale(1.5); opacity: 0; }
+}
+
+.chatbot-window {
+position: absolute; bottom: 80px; right: 0;
+width: 380px; max-width: calc(100vw - 48px);
+height: 560px; max-height: calc(100vh - 140px);
+background: white;
+border-radius: 20px;
+box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+display: none;
+flex-direction: column;
+overflow: hidden;
+}
+.chatbot-widget.open .chatbot-window { display: flex; }
+
+.chatbot-header {
+background: linear-gradient(135deg, var(--navy), var(--navy-medium));
+color: white;
+padding: 20px 24px;
+display: flex; justify-content: space-between; align-items: center;
+}
+.chatbot-header-info { display: flex; align-items: center; gap: 12px; }
+.chatbot-avatar {
+width: 40px; height: 40px; border-radius: 50%;
+background: var(--coral);
+display: flex; align-items: center; justify-content: center;
+font-size: 18px; font-weight: 700;
+}
+.chatbot-header-text .name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.chatbot-header-text .status { font-size: 11px; opacity: 0.85; display: flex; align-items: center; gap: 6px; }
+.chatbot-header-text .status::before {
+content: ''; width: 6px; height: 6px; border-radius: 50%;
+background: #4ADE80;
+}
+.chatbot-close {
+background: rgba(255,255,255,0.15); border: none;
+width: 32px; height: 32px; border-radius: 50%;
+color: white; cursor: pointer; font-size: 18px;
+display: flex; align-items: center; justify-content: center;
+}
+.chatbot-close:hover { background: rgba(255,255,255,0.25); }
+
+.chatbot-messages {
+flex: 1;
+overflow-y: auto;
+padding: 20px;
+background: var(--ivory);
+display: flex; flex-direction: column; gap: 12px;
+}
+
+.chat-msg {
+max-width: 85%;
+padding: 12px 16px;
+border-radius: 16px;
+font-size: 14px;
+line-height: 1.5;
+}
+.chat-msg.bot {
+background: white;
+color: var(--charcoal);
+align-self: flex-start;
+border: 1px solid rgba(42,45,51,0.06);
+border-bottom-left-radius: 4px;
+}
+.chat-msg.user {
+background: var(--navy);
+color: white;
+align-self: flex-end;
+border-bottom-right-radius: 4px;
+}
+.chat-msg strong { font-weight: 700; }
+
+.chat-options {
+display: flex; flex-direction: column; gap: 6px;
+margin-top: 8px;
+}
+.chat-option {
+background: white;
+border: 1px solid var(--navy);
+color: var(--navy);
+padding: 10px 14px;
+border-radius: 12px;
+font-size: 13px; font-weight: 500;
+cursor: pointer;
+text-align: left;
+font-family: inherit;
+transition: all 0.2s;
+}
+.chat-option:hover { background: var(--navy); color: white; }
+
+.chat-fallback-btns {
+display: flex; gap: 8px;
+margin-top: 10px;
+flex-wrap: wrap;
+}
+.chat-fallback-btn {
+flex: 1;
+min-width: 100px;
+padding: 10px 14px;
+border-radius: 12px;
+border: none;
+font-family: inherit;
+font-size: 13px; font-weight: 600;
+cursor: pointer;
+text-decoration: none;
+display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+transition: all 0.2s;
+}
+.chat-fallback-btn.zalo { background: #0068FF; color: white; }
+.chat-fallback-btn.messenger { background: linear-gradient(135deg, #00C6FF, #0068FF); color: white; }
+.chat-fallback-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+
+.chatbot-input-wrap {
+padding: 14px 16px;
+background: white;
+border-top: 1px solid rgba(42,45,51,0.08);
+display: flex; gap: 8px;
+}
+.chatbot-input-wrap input {
+flex: 1;
+padding: 10px 14px;
+border: 1px solid rgba(42,45,51,0.1);
+border-radius: 100px;
+font-family: inherit;
+font-size: 14px;
+background: var(--ivory);
+}
+.chatbot-input-wrap input:focus { outline: none; border-color: var(--navy); background: white; }
+.chatbot-input-wrap button {
+background: var(--navy); color: white; border: none;
+width: 40px; height: 40px; border-radius: 50%;
+cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+}
+.chatbot-input-wrap button:hover { background: var(--navy-medium); }
+.chatbot-input-wrap button svg { width: 18px; height: 18px; }
+
+.chat-footer-hint {
+padding: 8px 16px;
+font-size: 10px;
+color: var(--gray);
+text-align: center;
+background: white;
+border-top: 1px solid rgba(42,45,51,0.04);
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Tâm Như Studio</div>
+<div class="nav-links">
+<a href="#portfolio">Portfolio</a>
+<a href="#services">Dịch vụ</a>
+<a href="#process">Quy trình</a>
+<a href="#about">Câu chuyện về mình</a>
+<a href="#faq">Câu hỏi</a>
+</div>
+<a href="#contact" class="nav-cta">Đặt đơn ngay</a>
+</nav>
+
+<section class="hero">
+<div class="hero-bg">
+<div class="hero-blob one"></div>
+<div class="hero-blob two"></div>
+<div class="hero-blob three"></div>
+</div>
+<div class="hero-content">
+<div>
+<div class="hero-tag"><span class="dot"></span>Video chuyển đổi cho chuyên gia cá nhân</div>
+<h1 class="hero-title">
+Xây thương hiệu bằng<br>
+<span class="accent">câu chuyện thật</span>
+</h1>
+<p class="hero-sub">Mình dựng video short form 60 đến 120 giây kể câu chuyện riêng của bạn. Mình chuyên làm cho <strong>coach, trainer, tư vấn, chuyên gia cá nhân</strong> đang xây uy tín online, giúp bạn kiếm thêm khách thật qua câu chuyện riêng.</p>
+<div class="hero-notice">
+<span>🎥</span>
+<span>Bạn quay, mình dựng</span>
+</div>
+<div class="hero-cta-row">
+<a href="#contact" class="btn-primary"><span>Đặt đơn ngay →</span></a>
+<a href="#portfolio" class="btn-ghost">Xem portfolio</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-card main">
+<div class="play-circle"><div class="play-triangle"></div></div>
+</div>
+<div class="hero-card small-1">🎬</div>
+<div class="hero-card small-2">
+<div class="label">Editor duyệt</div>
+<div class="value">100% video</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="portfolio" id="portfolio">
+<div class="container">
+<div>
+<span class="section-label">Portfolio</span>
+<h2>Những câu chuyện mình đã kể.</h2>
+</div>
+<div class="portfolio-filters">
+<div class="filter-chip active" data-filter="all" onclick="filterPortfolio(this,'all')">Tất cả</div>
+<div class="filter-chip" data-filter="teaser" onclick="filterPortfolio(this,'teaser')">Teaser</div>
+<div class="filter-chip" data-filter="brand" onclick="filterPortfolio(this,'brand')">Brand story</div>
+<div class="filter-chip" data-filter="testimonial" onclick="filterPortfolio(this,'testimonial')">Testimonial</div>
+<div class="filter-chip" data-filter="interview" onclick="filterPortfolio(this,'interview')">Phỏng vấn</div>
+<div class="filter-chip" data-filter="short" onclick="filterPortfolio(this,'short')">Short story</div>
+</div>
+<div class="portfolio-grid">
+<div class="portfolio-item vertical" data-type="teaser" onclick="openVideo('yqtjpTf3STE', true)">
+<div class="portfolio-thumb" style="background-image:url('https://img.youtube.com/vi/yqtjpTf3STE/maxresdefault.jpg')">
+<div class="portfolio-play-btn">▶</div>
+<div class="portfolio-caption">
+<div class="label">Teaser</div>
+<div class="title">Teaser Là Chính Mình</div>
+</div>
+</div>
+</div>
+<div class="portfolio-item vertical" data-type="interview" onclick="openVideo('qfCbLgAii1M', true)">
+<div class="portfolio-thumb" style="background-image:url('https://img.youtube.com/vi/qfCbLgAii1M/maxresdefault.jpg')">
+<div class="portfolio-play-btn">▶</div>
+<div class="portfolio-caption">
+<div class="label">Phỏng vấn cá nhân</div>
+<div class="title">Phỏng vấn chị Hân</div>
+</div>
+</div>
+</div>
+<div class="portfolio-item vertical" data-type="interview" onclick="openVideo('1KJ_-F7PFMo', true)">
+<div class="portfolio-thumb" style="background-image:url('https://img.youtube.com/vi/1KJ_-F7PFMo/maxresdefault.jpg')">
+<div class="portfolio-play-btn">▶</div>
+<div class="portfolio-caption">
+<div class="label">Phỏng vấn team</div>
+<div class="title">Phỏng vấn đội ngũ NEDU</div>
+</div>
+</div>
+</div>
+<div class="portfolio-item vertical" data-type="short" onclick="openVideo('IDDhjw1Otpo', true)">
+<div class="portfolio-thumb" style="background-image:url('https://img.youtube.com/vi/IDDhjw1Otpo/maxresdefault.jpg')">
+<div class="portfolio-play-btn">▶</div>
+<div class="portfolio-caption">
+<div class="label">Short story</div>
+<div class="title">Sống vì người khác</div>
+</div>
+</div>
+</div>
+</div>
+<div class="portfolio-grid horizontal">
+<div class="portfolio-item horizontal" data-type="brand" onclick="openVideo('Ct2Shj79U0E', false)">
+<div class="portfolio-thumb" style="background-image:url('https://img.youtube.com/vi/Ct2Shj79U0E/maxresdefault.jpg')">
+<div class="portfolio-play-btn">▶</div>
+<div class="portfolio-caption">
+<div class="label">Brand story · 1'18"</div>
+<div class="title">Là Chính Mình: Lớp này là lớp gì?</div>
+</div>
+</div>
+</div>
+<div class="portfolio-item horizontal" data-type="testimonial" onclick="openVideo('2924PMNxPiU', false)">
+<div class="portfolio-thumb" style="background-image:url('https://img.youtube.com/vi/2924PMNxPiU/maxresdefault.jpg')">
+<div class="portfolio-play-btn">▶</div>
+<div class="portfolio-caption">
+<div class="label">Testimonial · 1'41"</div>
+<div class="title">Oanh: Lời chia sẻ sau khóa</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="container">
+<div style="text-align:center">
+<span class="section-label" style="justify-content:center">Dịch vụ</span>
+<h2 style="margin-left:auto;margin-right:auto">Gói Chuyển Đổi.</h2>
+<p class="section-sub" style="margin-left:auto;margin-right:auto">1 gói duy nhất. Video chuyển đổi dành riêng cho chuyên gia cá nhân đang xây uy tín online.</p>
+</div>
+
+<div class="services-single">
+<div class="service-column">
+<div class="service-name">Gói Chuyển Đổi</div>
+<div class="service-price-big">400.000<span style="font-size:18px;color:rgba(247,244,238,0.6);font-weight:400"> đ</span></div>
+<div class="service-price-unit">/ video 60 đến 120 giây</div>
+<div class="service-price-note">
+<strong>Phase 0 - giá khởi đầu</strong>
+Đây là giá giai đoạn đầu Studio xây portfolio. Giá sẽ tăng theo 4 Phase khi Studio phát triển: Phase 1 (700k) · Phase 2 (1 triệu) · Phase 3 (2 triệu).
+</div>
+<div class="service-divider"></div>
+
+<div class="feature-row"><div class="feature-icon">✓</div><div class="feature-text"><strong>Meet 60 phút phỏng vấn sâu</strong> để hiểu nghề, câu chuyện, target của bạn</div></div>
+<div class="feature-row"><div class="feature-icon">✓</div><div class="feature-text"><strong>Kịch bản chốt trước</strong> khi dựng (bạn duyệt Google Doc)</div></div>
+<div class="feature-row"><div class="feature-icon">✓</div><div class="feature-text">Video <strong>60 đến 120 giây</strong> (dọc 9:16 cho TikTok/Reel/Shorts)</div></div>
+<div class="feature-row"><div class="feature-icon">✓</div><div class="feature-text">Nhạc có bản quyền, phụ đề, hiệu ứng</div></div>
+<div class="feature-row"><div class="feature-icon">✓</div><div class="feature-text"><strong>2 lần sửa</strong> miễn phí</div></div>
+<div class="feature-row"><div class="feature-icon">✓</div><div class="feature-text">Timeline <strong>5 đến 7 ngày</strong></div></div>
+<div class="feature-row"><div class="feature-icon">✓</div><div class="feature-text"><strong>Bảo hành 7 ngày</strong> (5 lỗi kỹ thuật: render, màu, tiếng, lệch tiếng, phụ đề)</div></div>
+<div class="feature-row"><div class="feature-icon">✓</div><div class="feature-text">Theo dõi kết quả <strong>2 tuần</strong> sau khi bạn đăng</div></div>
+
+<div class="service-cta">
+<button onclick="selectPackageAndScroll('chuyen-doi')">Đặt đơn ngay →</button>
+</div>
+</div>
+</div>
+
+<p class="services-note"><strong>Phụ phí:</strong> Đơn gấp 24h <strong>+50%</strong> · Video dài hơn 120 giây <strong>+100.000đ/15 giây vượt</strong> · Yêu cầu ngoài phạm vi gói <strong>200.000đ/giờ</strong> · Sửa thêm ngoài gói <strong>100.000đ/lần</strong></p>
+</div>
+</section>
+
+<section class="process" id="process">
+<div class="container">
+<div>
+<span class="section-label">Quy trình</span>
+<h2>Từ ý tưởng đến thành phẩm.</h2>
+<p class="section-sub">Tổng thời gian từ nhận brief đến giao final: <strong>5 đến 7 ngày</strong>. Minh bạch từng bước, bạn biết chính xác đang ở đâu.</p>
+</div>
+<div class="process-timeline">
+<div class="process-step">
+<div class="step-num">01</div>
+<div class="step-title">Gửi yêu cầu</div>
+<div class="step-desc">Bạn liên hệ qua form web, Zalo, Messenger hoặc chatbot.</div>
+</div>
+<div class="process-step">
+<div class="step-num">02</div>
+<div class="step-title">Tư vấn + Chốt đơn + Cọc 30%</div>
+<div class="step-desc">Mình tư vấn qua Zalo. Bạn chốt gói → chuyển cọc 30% qua VietQR. Em gửi bill xác nhận.</div>
+<div class="step-time">1 ngày</div>
+</div>
+<div class="process-step">
+<div class="step-num">03</div>
+<div class="step-title">Meet 60 phút phỏng vấn sâu</div>
+<div class="step-desc">Mình dành 60 phút Google Meet để hiểu sâu nghề, câu chuyện, target khách của bạn. Khung 5 phần giúp mình nắm đủ thông tin cho video.</div>
+<div class="step-time">60 phút</div>
+</div>
+<div class="process-step">
+<div class="step-num">04</div>
+<div class="step-title">Mình tìm hiểu thương hiệu</div>
+<div class="step-desc">Mình research thương hiệu, nội dung public, đối thủ của bạn để kịch bản khớp đúng giọng và mood của bạn.</div>
+<div class="step-time">1 đến 2 giờ</div>
+</div>
+<div class="process-step">
+<div class="step-num">05</div>
+<div class="step-title">Viết kịch bản + bạn duyệt</div>
+<div class="step-desc">Mình viết kịch bản chi tiết trong Google Doc. Bạn comment/duyệt. Chốt kịch bản xong mới dựng.</div>
+<div class="step-time">1 ngày</div>
+</div>
+<div class="process-step">
+<div class="step-num">06</div>
+<div class="step-title">Dựng video + duyệt cảm xúc</div>
+<div class="step-desc">Mình dựng video theo kịch bản, có AI hỗ trợ bước kỹ thuật. Mình duyệt mood, nhịp, cảm xúc trước khi gửi.</div>
+<div class="step-time">2 đến 3 ngày</div>
+</div>
+<div class="process-step">
+<div class="step-num">07</div>
+<div class="step-title">Giao draft + 2 lần sửa</div>
+<div class="step-desc">Gửi bản draft có watermark cho bạn xem. Bạn feedback, mình sửa (2 lần miễn phí).</div>
+<div class="step-time">1 đến 2 ngày</div>
+</div>
+<div class="process-step">
+<div class="step-num">08</div>
+<div class="step-title">Thanh toán 70% + Giao final + Theo dõi 2 tuần</div>
+<div class="step-desc">Bạn chuyển 70% còn lại → em xóa watermark, giao bản HD. Mình theo dõi 2 tuần từ ngày bạn ĐĂNG để xem kết quả thật.</div>
+<div class="step-time">1 ngày</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="commits">
+<div class="container">
+<div style="text-align:center">
+<span class="section-label" style="justify-content:center">Cam kết chất lượng</span>
+<h2 style="margin-left:auto;margin-right:auto">Bốn điều mình cam kết, bằng chữ.</h2>
+</div>
+<div class="commits-grid">
+<div class="commit-card">
+<div class="commit-icon">🎙️</div>
+<div class="commit-title">Meet 60 phút phỏng vấn sâu trước mỗi video</div>
+<div class="commit-desc">Mình dành 60 phút Google Meet với bạn trước mỗi video, để hiểu sâu nghề, câu chuyện và target khách của bạn. Mình không bắt đầu dựng khi chưa hiểu bạn.</div>
+</div>
+<div class="commit-card">
+<div class="commit-icon">📝</div>
+<div class="commit-title">Kịch bản chốt trước, không dựng khi chưa duyệt</div>
+<div class="commit-desc">Mình viết kịch bản chi tiết trong Google Doc. Bạn comment, duyệt trước. Chốt kịch bản xong mình mới bắt đầu dựng video.</div>
+</div>
+<div class="commit-card">
+<div class="commit-icon">👁️</div>
+<div class="commit-title">Editor duyệt mood, nhịp, cảm xúc. AI chỉ hỗ trợ kỹ thuật</div>
+<div class="commit-desc">Mình là người quyết định mood, nhịp, cảm xúc của video. AI chỉ hỗ trợ tăng tốc bước kỹ thuật như render hoặc cắt rough. Mỗi video đều đi qua mắt mình trước khi gửi.</div>
+</div>
+<div class="commit-card">
+<div class="commit-icon">🛡️</div>
+<div class="commit-title">Bảo hành 7 ngày + Theo dõi 2 tuần</div>
+<div class="commit-desc">Bảo hành 7 ngày cho 5 lỗi kỹ thuật (render, màu, tiếng, lệch tiếng, phụ đề). Mình theo dõi 2 tuần sau khi bạn đăng để xem kết quả thật và báo bạn data.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container">
+<div>
+<span class="section-label">Câu chuyện về mình</span>
+</div>
+<div class="about-wrap">
+<div class="about-photo">
+<img src="tamnhu-portrait.jpg" alt="Tâm Như, Founder và Video Editor của Tâm Như Studio">
+</div>
+<div class="about-content">
+<h2>Người đứng sau mỗi câu chuyện.</h2>
+<p>Mình là Tâm Như, làm freelance editor được 8 tháng.</p>
+<p>Trước đây mình từng làm trong spa. Năm 2024, mình được giao task edit một tập hoạt hình cho trẻ em. Sau task đó, mình nhận ra: mình có thể giúp người khác học được một điều gì đó, hiểu được một câu chuyện qua video mình làm. Mình rất thích việc đó.</p>
+<p>Một năm sau, mình chuyển hướng ra làm freelance. Giờ mình dựng <strong style="color:var(--navy-medium)">video chuyển đổi cho chuyên gia cá nhân</strong> đang xây uy tín online, giúp bạn kiếm thêm khách thật qua câu chuyện riêng.</p>
+<div class="about-signoff">Tâm Như</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<div class="container">
+<div style="text-align:center">
+<span class="section-label" style="justify-content:center">Câu hỏi thường gặp</span>
+</div>
+<div class="faq-list">
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">
+<div class="faq-icon">🎯</div>
+<div class="faq-q-text">Vì sao Studio chỉ có 1 gói?</div>
+<div class="faq-plus">+</div>
+</div>
+<div class="faq-a"><div class="faq-a-inner">
+Studio hiện chỉ có <strong>1 Gói Chuyển Đổi</strong> vì mình muốn tập trung làm thật tốt 1 loại dịch vụ thay vì phân tán. Mỗi video đi qua quy trình đầy đủ: Meet 60 phút phỏng vấn sâu → kịch bản chốt trước → dựng video → 2 lần sửa.<br><br>
+Giá hiện tại là <strong>400.000đ Phase 0</strong>, giai đoạn Studio xây portfolio. Giá sẽ tăng theo 4 Phase khi Studio phát triển: Phase 1 (700k), Phase 2 (1 triệu), Phase 3 (2 triệu).
+</div></div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">
+<div class="faq-icon">⏱️</div>
+<div class="faq-q-text">Tại sao timeline là 5 đến 7 ngày mà không phải vài tiếng?</div>
+<div class="faq-plus">+</div>
+</div>
+<div class="faq-a"><div class="faq-a-inner">Mỗi video đều do mình dựng và chịu trách nhiệm cuối cùng, AI chỉ hỗ trợ tăng tốc một số bước kỹ thuật. Vài tiếng là tốc độ của AI thuần. 5 đến 7 ngày là tốc độ của editor dựng có AI hỗ trợ, có Meet 60 phút phỏng vấn sâu + kịch bản chốt trước + 2 lần sửa, đảm bảo kể chuyện mượt và cảm xúc đúng.</div></div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">
+<div class="faq-icon">🌱</div>
+<div class="faq-q-text">Mình là chuyên gia mới, chưa có nhiều nội dung online, có làm được không?</div>
+<div class="faq-plus">+</div>
+</div>
+<div class="faq-a"><div class="faq-a-inner">Có nha. Studio có 2 cách research khách:<br><br>
+<strong>Nhóm A (có nội dung public, dù ít):</strong> Mình tự lên mạng tìm hiểu website, TikTok, FB, YouTube, LinkedIn của bạn trước khi Meet.<br><br>
+<strong>Nhóm B (hoàn toàn chưa đăng gì):</strong> Sau khi bạn cọc 30%, bạn tự quay 1 video 5 phút giới thiệu về bản thân, nghề, kinh nghiệm, gửi mình xem TRƯỚC Meet 60 phút. Mình xem trước để hiểu bạn.</div></div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">
+<div class="faq-icon">✨</div>
+<div class="faq-q-text">Khác biệt với editor khác hoặc studio khác là gì?</div>
+<div class="faq-plus">+</div>
+</div>
+<div class="faq-a"><div class="faq-a-inner">
+3 điểm khác biệt chính của Tâm Như Studio:<br><br>
+<strong>1. Meet 60 phút phỏng vấn sâu trước mỗi video.</strong> Studio khác thường nhận brief là dựng luôn. Tâm Như dành 60 phút nói chuyện trực tiếp với bạn để hiểu nghề, câu chuyện, target khách, để video kể đúng câu chuyện của bạn, không phải template chung.<br><br>
+<strong>2. Kịch bản chốt trước, không dựng khi chưa duyệt.</strong> Mình viết kịch bản trong Google Doc, bạn comment/duyệt. Chốt xong mới dựng. Khác với workflow "dựng xong mới đưa khách xem, không ưng thì sửa".<br><br>
+<strong>3. Editor duyệt mood, nhịp, cảm xúc. AI chỉ hỗ trợ kỹ thuật.</strong> Mình là người quyết định cảm xúc video. AI chỉ giúp bước kỹ thuật như render, cắt rough. Khác với "AI dựng 100%" đang phổ biến.
+</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div style="text-align:center">
+<span class="section-label" style="justify-content:center">Liên hệ</span>
+<h2 style="margin-left:auto;margin-right:auto">Hãy bắt đầu một cuộc trò chuyện.</h2>
+<p class="section-sub" style="margin-left:auto;margin-right:auto">Chọn cách phù hợp với mức độ sẵn sàng của bạn.</p>
+</div>
+
+<div class="contact-wrap">
+<div class="contact-side">
+<div class="side-badge">💬 Hỏi nhanh</div>
+<div class="side-title">Chat với mình</div>
+<div class="side-sub">Nhắn qua kênh bạn thấy tiện. Phù hợp khi bạn muốn hỏi thăm, chưa chắc chắn hoặc cần tư vấn. Mình trả lời trong 24h.</div>
+<div class="contact-channels">
+<a href="https://zalo.me/0843114463" target="_blank" rel="noopener" class="contact-channel">
+<div class="channel-icon zalo">Z</div>
+<div class="channel-info">
+<div class="label">Phản hồi trong 24 giờ</div>
+<div class="value">Nhắn qua Zalo</div>
+</div>
+</a>
+<a href="https://www.facebook.com/share/19Pqbvcndk/?mibextid=wwXIfr" target="_blank" rel="noopener" class="contact-channel">
+<div class="channel-icon messenger">M</div>
+<div class="channel-info">
+<div class="label">Phản hồi trong 24 giờ</div>
+<div class="value">Nhắn qua Messenger</div>
+</div>
+</a>
+</div>
+</div>
+
+<div class="contact-side">
+<div class="side-badge coral">📋 Brief chi tiết</div>
+<div class="side-title">Gửi yêu cầu dự án</div>
+<div class="side-sub">Đã rõ bạn cần gì? Điền brief chi tiết, mình gửi báo giá và kế hoạch cụ thể trong 24 giờ qua Zalo.</div>
+<form class="contact-form" id="contactForm" action="https://formspree.io/f/xnpdgppk" method="POST" onsubmit="handleFormSubmit(event)">
+<input type="hidden" name="_subject" value="[Brief mới từ web Tâm Như Studio]">
+<p style="display:none;position:absolute;left:-9999px" aria-hidden="true"><label>Không điền ô này: <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+<div class="form-field">
+<label>Họ và tên *</label>
+<input type="text" name="name" required placeholder="Để mình xưng hô">
+</div>
+<div class="form-field">
+<label>Số điện thoại / Zalo *</label>
+<input type="tel" name="phone" required placeholder="09xx xxx xxx">
+</div>
+<div class="form-field">
+<label>Email</label>
+<input type="email" name="email" placeholder="email@example.com">
+</div>
+<div class="form-field">
+<label>Lĩnh vực của bạn</label>
+<input type="text" name="business" placeholder="VD: coach phát triển bản thân, trainer kỹ năng...">
+</div>
+<div class="form-field">
+<label>Gói quan tâm</label>
+<select name="service">
+<option value="">Chọn một lựa chọn</option>
+<option value="chuyen-doi">Gói Chuyển Đổi (400k Phase 0)</option>
+<option value="unknown">Chưa biết, cần tư vấn</option>
+</select>
+</div>
+<div class="form-field">
+<label>Khi nào cần</label>
+<select name="deadline">
+<option value="">Chọn thời gian</option>
+<option value="24h">Trong vòng 24 giờ (đơn gấp +50%)</option>
+<option value="5-7d">Từ 5 đến 7 ngày</option>
+<option value="7-14d">Trong vòng 2 tuần</option>
+</select>
+</div>
+<div class="form-field">
+<label>Câu chuyện bạn muốn kể</label>
+<textarea name="message" placeholder="Mô tả ngắn về lĩnh vực, đối tượng và câu chuyện muốn kể qua video..." style="min-height:110px"></textarea>
+</div>
+<button type="submit" class="form-submit">📨 Gửi yêu cầu →</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<div class="video-modal" id="videoModal" onclick="closeVideo(event)">
+<button class="video-modal-close" onclick="closeVideo(event)">×</button>
+<div class="video-modal-content" id="videoModalContent" onclick="event.stopPropagation()">
+<iframe id="videoFrame" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+</div>
+</div>
+
+<footer>
+<div class="logo">Tâm Như Studio</div>
+<div>Video chuyển đổi cho chuyên gia cá nhân · Nhận online toàn Việt Nam</div>
+<div style="margin-top:12px;opacity:0.5">© 2026 Tâm Như Studio</div>
+</footer>
+
+<!-- CHATBOT WIDGET -->
+<div class="chatbot-widget" id="chatbot">
+<div class="chatbot-window">
+<div class="chatbot-header">
+<div class="chatbot-header-info">
+<div class="chatbot-avatar">TN</div>
+<div class="chatbot-header-text">
+<div class="name">Trợ lý Tâm Như Studio</div>
+<div class="status">Đang hoạt động</div>
+</div>
+</div>
+<button class="chatbot-close" onclick="toggleChatbot()">×</button>
+</div>
+<div class="chatbot-messages" id="chatbotMessages"></div>
+<div class="chatbot-input-wrap">
+<input type="text" id="chatbotInput" placeholder="Hỏi hoặc chọn từ menu..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+<button onclick="sendChatMessage()" aria-label="Gửi">
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 20L21 12L3 4V10L17 12L3 14V20Z" fill="currentColor"/>
+</svg>
+</button>
+</div>
+<div class="chat-footer-hint">Chatbot tự động. Câu hỏi phức tạp sẽ redirect sang Zalo.</div>
+</div>
+<button class="chatbot-bubble" onclick="toggleChatbot()" aria-label="Mở chatbot">
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 11.5C21 16.75 16.97 21 12 21C10.63 21 9.3 20.69 8.11 20.11L3 21L3.89 15.89C3.31 14.7 3 13.37 3 12C3 6.75 7.03 2.5 12 2.5C16.97 2.5 21 6.75 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8.5" cy="12" r="1" fill="currentColor"/>
+<circle cx="12" cy="12" r="1" fill="currentColor"/>
+<circle cx="15.5" cy="12" r="1" fill="currentColor"/>
+</svg>
+</button>
+</div>
+
+<div class="toast" id="toast">Đã gửi! Mình sẽ liên hệ sớm nha.</div>
+
+<script>
+// Portfolio filter
+function filterPortfolio(btn, type) {
+document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.portfolio-item').forEach(item => {
+if (type === 'all' || item.dataset.type === type) {
+item.style.display = 'flex';
+} else {
+item.style.display = 'none';
+}
+});
+}
+
+// FAQ
+function toggleFaq(item) {
+item.classList.toggle('open');
+}
+
+// Scroll to contact
+function selectPackageAndScroll(pkg) {
+const form = document.getElementById('contactForm');
+if (form && form.service) {
+form.service.value = pkg;
+}
+const contactSection = document.getElementById('contact');
+if (contactSection) {
+contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+}
+
+// Video modal
+function openVideo(videoId, isVertical) {
+const modal = document.getElementById('videoModal');
+const frame = document.getElementById('videoFrame');
+const content = document.getElementById('videoModalContent');
+frame.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+content.classList.toggle('vertical', !!isVertical);
+modal.classList.add('active');
+document.body.style.overflow = 'hidden';
+}
+function closeVideo(e) {
+if (e) e.stopPropagation();
+const modal = document.getElementById('videoModal');
+const frame = document.getElementById('videoFrame');
+frame.src = '';
+modal.classList.remove('active');
+document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+if (e.key === 'Escape') closeVideo();
+});
+
+// Thumbnail fallback
+document.querySelectorAll('.portfolio-thumb').forEach(function(el){
+var bgStr = el.style.backgroundImage || '';
+var m = bgStr.match(/\/vi\/([^/]+)\/maxresdefault/);
+if (!m) return;
+var videoId = m[1];
+var test = new Image();
+test.onload = function(){
+if (this.naturalWidth <= 120) {
+el.style.backgroundImage = "url('https://img.youtube.com/vi/"+videoId+"/hqdefault.jpg')";
+}
+};
+test.onerror = function(){
+el.style.backgroundImage = "url('https://img.youtube.com/vi/"+videoId+"/hqdefault.jpg')";
+};
+test.src = 'https://img.youtube.com/vi/'+videoId+'/maxresdefault.jpg';
+});
+
+function showToast(msg) {
+const toast = document.getElementById('toast');
+toast.textContent = msg;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+async function handleFormSubmit(e) {
+e.preventDefault();
+const form = e.target;
+const submitBtn = form.querySelector('button[type="submit"]');
+const originalBtnText = submitBtn ? submitBtn.textContent : '';
+if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Đang gửi...'; }
+
+const formData = new FormData(form);
+try {
+const response = await fetch(form.action, {
+method: 'POST',
+headers: { 'Accept': 'application/json' },
+body: formData
+});
+if (response.ok) {
+showToast('✅ Đã gửi yêu cầu! Mình sẽ phản hồi trong 24 giờ qua Zalo hoặc email nha.');
+form.reset();
+} else {
+throw new Error('HTTP ' + response.status);
+}
+} catch (err) {
+showToast('⚠️ Lỗi gửi form. Bạn vui lòng dùng nút Zalo hoặc Messenger để nhắn trực tiếp giúp mình nha.');
+} finally {
+if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnText; }
+}
+}
+
+// Chặn Enter trong input/select tự submit form
+(function() {
+const contactForm = document.getElementById('contactForm');
+if (!contactForm) return;
+contactForm.querySelectorAll('input, select').forEach(function(el) {
+if (el.type === 'hidden') return;
+el.addEventListener('keydown', function(e) {
+if (e.key === 'Enter') {
+e.preventDefault();
+const focusables = Array.from(contactForm.querySelectorAll('input:not([type="hidden"]):not([tabindex="-1"]), select, textarea, button[type="submit"]'));
+const idx = focusables.indexOf(el);
+if (idx >= 0 && idx < focusables.length - 1) {
+focusables[idx + 1].focus();
+}
+}
+});
+});
+})();
+
+// ==================== CHATBOT ====================
+const ZALO_URL = 'https://zalo.me/0843114463';
+const MESSENGER_URL = 'https://www.facebook.com/share/19Pqbvcndk/?mibextid=wwXIfr';
+
+const chatbotData = {
+categories: [
+{
+id: 'dich-vu', icon: '📦', name: 'Dịch vụ',
+questions: [
+{
+q: 'Studio cung cấp dịch vụ gì?',
+keywords: ['dịch vụ', 'cung cấp', 'làm gì', 'service', 'studio làm', 'bán gì'],
+a: 'Studio dựng <strong>video chuyển đổi cho chuyên gia cá nhân</strong>. Video 60 đến 120 giây, dạng talking head (có mặt bạn) hoặc voice-over (giọng kể + hình ảnh), giúp bạn kiếm thêm khách thật qua câu chuyện riêng.'
+},
+{
+q: 'Studio nhận khách gì?',
+keywords: ['nhận khách', 'ai có thể', 'đối tượng', 'target', 'khách hàng'],
+a: 'Studio chỉ nhận <strong>chuyên gia CÁ NHÂN</strong>, không nhận công ty hay brand doanh nghiệp. Bao gồm: coach, trainer, tư vấn, chủ doanh nghiệp chia sẻ chuyên môn, tác giả.'
+},
+{
+q: 'Em làm cho ngành nào?',
+keywords: ['ngành', 'lĩnh vực', 'nghề nào', 'ngành nào'],
+a: 'Mình làm cho mọi ngành có chuyên gia cá nhân chia sẻ chuyên môn: coach phát triển bản thân, trainer kỹ năng, tư vấn định cư, tư vấn tài chính, author sách, chủ doanh nghiệp chia sẻ hành trình. Mình KHÔNG làm cho brand doanh nghiệp B2B.'
+},
+{
+q: 'Có 2 dạng video gì?',
+keywords: ['dạng video', 'talking head', 'voice-over', 'không lên hình', 'lên hình'],
+a: '<strong>Dạng 1 - Talking head:</strong> Bạn ngồi nói trực tiếp vào camera, mình dựng.<br><br><strong>Dạng 2 - Voice-over:</strong> Bạn ngại lên hình. Ghi âm giọng kể, mình dựng với hình ảnh cảnh + text + motion.'
+}
+]
+},
+{
+id: 'gia-thanh-toan', icon: '💰', name: 'Giá & Thanh toán',
+questions: [
+{
+q: 'Giá bao nhiêu một video?',
+keywords: ['giá', 'bao nhiêu', 'cost', 'phí', 'chi phí', 'bao nhiêu tiền', 'tiền'],
+a: 'Giá hiện tại là <strong>400.000đ Phase 0</strong>, đây là giai đoạn Studio xây portfolio. Sẽ tăng theo 4 Phase khi Studio phát triển: Phase 1 (700k), Phase 2 (1 triệu), Phase 3 (2 triệu).'
+},
+{
+q: 'Vì sao Studio chỉ có 1 gói?',
+keywords: ['1 gói', 'một gói', 'chỉ có 1', 'duy nhất', 'vì sao'],
+a: 'Studio tập trung làm thật tốt 1 loại dịch vụ thay vì phân tán. Mỗi video đi qua quy trình đầy đủ: Meet 60 phút phỏng vấn sâu → kịch bản chốt trước → dựng → 2 lần sửa.'
+},
+{
+q: '4 Phase giá hoạt động thế nào?',
+keywords: ['phase', '4 phase', 'phase 0', 'tăng giá', 'khi nào tăng'],
+a: '4 Phase giá tăng theo số khách + kết quả thật + testimonial + quy trình em vững. Phase 0: 400k (bây giờ, xây portfolio). Phase 1: 700k (3-5 khách). Phase 2: 1 triệu (5-10 khách). Phase 3: 2 triệu (10+ khách).'
+},
+{
+q: 'Thanh toán kiểu gì?',
+keywords: ['thanh toán', 'chuyển khoản', 'cọc', 'bank', 'momo', 'vietqr', 'qr'],
+a: 'Chuyển khoản qua <strong>QR VietQR</strong>. Cọc 30% khi xác nhận đơn, thanh toán 70% còn lại khi nhận file final. File lưu Drive 60 ngày.'
+},
+{
+q: 'Có giảm giá cho khách giới thiệu không?',
+keywords: ['giảm giá', 'giới thiệu', 'khuyến mãi', 'discount', 'ưu đãi'],
+a: 'Có nha. Khách cũ giới thiệu khách mới <strong>khớp persona chuyên gia cá nhân</strong> được giảm 10% giá Phase hiện tại. Khách Phase 0 giới thiệu khách mới được giữ giá 400k vĩnh viễn.'
+}
+]
+},
+{
+id: 'quy-trinh', icon: '⚙️', name: 'Quy trình',
+questions: [
+{
+q: 'Quy trình làm 1 video như thế nào?',
+keywords: ['quy trình', 'làm việc', 'các bước', 'workflow', 'làm như thế nào'],
+a: 'Quy trình 8 bước: Gửi yêu cầu → Tư vấn → Cọc 30% → Gửi raw video → <strong>Meet 60 phút phỏng vấn sâu</strong> → Viết kịch bản + duyệt → Dựng video + phản hồi → Thanh toán + Giao final. Tổng 5-7 ngày.'
+},
+{
+q: 'Mất bao lâu để giao video?',
+keywords: ['bao lâu', 'thời gian', 'timeline', 'ngày', 'gấp', 'nhanh'],
+a: 'Timeline chuẩn <strong>5 đến 7 ngày</strong> từ khi nhận brief. Nếu cần gấp 24h thì +50% phí. Nếu bạn quay chậm hoặc feedback chậm thì timeline kéo dài tương ứng.'
+},
+{
+q: 'Có cần meet với em trước không?',
+keywords: ['meet', 'gọi video', 'google meet', 'phỏng vấn', 'nói chuyện'],
+a: 'Có nha. <strong>Meet 60 phút phỏng vấn sâu</strong> là bước BẮT BUỘC, diễn ra sau khi bạn cọc 30%. Khung 5 phần: chào + mở lòng → vấn đề kinh doanh → đào câu chuyện khách → đào nỗi đau người xem → chốt mục tiêu + bước tiếp.'
+},
+{
+q: 'Em viết kịch bản hay khách tự viết?',
+keywords: ['kịch bản', 'script', 'ai viết', 'em viết', 'tự viết'],
+a: '<strong>Mình viết kịch bản</strong> dựa trên Meet 60 phút. Sau đó mình gửi bạn duyệt qua Google Doc. Chốt kịch bản xong mới dựng. Bạn không cần tự viết.'
+}
+]
+},
+{
+id: 've-video', icon: '🎬', name: 'Về video',
+questions: [
+{
+q: 'Video dài bao nhiêu?',
+keywords: ['dài', 'thời lượng', 'bao nhiêu giây', 'phút', 'giây'],
+a: 'Video chuẩn <strong>60 đến 120 giây</strong>, định dạng dọc 9:16 phù hợp TikTok, Reel, Shorts. Dài hơn 120 giây thì +100.000đ mỗi 15 giây vượt.'
+},
+{
+q: 'Khách quay hay em quay?',
+keywords: ['ai quay', 'quay video', 'khách quay', 'em quay', 'tự quay'],
+a: '<strong>Bạn tự quay</strong> theo hướng dẫn của mình. Studio gửi bạn 3 bản hướng dẫn: Quay video chính (talking head), Quay b-roll (cảnh phụ), Thu voice (voice-over). Chỉ cần điện thoại + ánh sáng tự nhiên là đủ.'
+},
+{
+q: 'Bao nhiêu lần sửa miễn phí?',
+keywords: ['sửa', 'revision', 'chỉnh sửa', 'không hài lòng', 'sửa lại'],
+a: 'Gói có <strong>2 lần sửa miễn phí</strong>. Lần 3+ tính 100.000đ/lần. KHÔNG quay thêm miễn phí (bạn phải tự quay lại nếu cần).'
+},
+{
+q: 'Bảo hành lỗi kỹ thuật thế nào?',
+keywords: ['bảo hành', 'lỗi', 'hỏng', 'kỹ thuật', 'fix'],
+a: '<strong>Bảo hành 7 ngày</strong> cho 5 lỗi kỹ thuật: render hình đơ, cháy màu, mất tiếng, lệch tiếng, subtitle lỗi. Sửa MIỄN PHÍ, không tính vào 2 lần revision.'
+}
+]
+},
+{
+id: 'lien-he', icon: '📞', name: 'Liên hệ',
+questions: [
+{
+q: 'Liên hệ Tâm Như bằng cách nào?',
+keywords: ['liên hệ', 'contact', 'zalo', 'messenger', 'facebook', 'email', 'số điện thoại', 'phone'],
+a: '<strong>Zalo:</strong> 0843114463<br><strong>Messenger:</strong> Click button Messenger bên dưới<br><strong>Email:</strong> tamnhu11052001@gmail.com<br><br>Phản hồi trong 24 giờ.'
+},
+{
+q: 'Giờ làm việc?',
+keywords: ['giờ', 'thời gian làm', 'giờ nào', 'làm việc', 'khi nào'],
+a: 'Giờ làm việc <strong>9h đến 20h giờ Việt Nam</strong>. Nhắn ngoài giờ mình vẫn nhận nhưng sẽ trả lời vào sáng hôm sau.'
+}
+]
+}
+]
+};
+
+function toggleChatbot() {
+const widget = document.getElementById('chatbot');
+widget.classList.toggle('open');
+if (widget.classList.contains('open') && document.getElementById('chatbotMessages').children.length === 0) {
+showChatbotGreeting();
+}
+}
+
+function appendMsg(html, who) {
+const messages = document.getElementById('chatbotMessages');
+const msg = document.createElement('div');
+msg.className = 'chat-msg ' + who;
+msg.innerHTML = html;
+messages.appendChild(msg);
+messages.scrollTop = messages.scrollHeight;
+}
+
+function showChatbotGreeting() {
+appendMsg('Xin chào! Mình là trợ lý của Tâm Như Studio. Bạn cần biết gì? Chọn chủ đề bên dưới hoặc gõ câu hỏi tự do:', 'bot');
+showCategoryMenu();
+}
+
+function showCategoryMenu() {
+const messages = document.getElementById('chatbotMessages');
+const menu = document.createElement('div');
+menu.className = 'chat-options';
+chatbotData.categories.forEach(cat => {
+const btn = document.createElement('button');
+btn.className = 'chat-option';
+btn.innerHTML = cat.icon + ' ' + cat.name;
+btn.onclick = () => showQuestionMenu(cat.id);
+menu.appendChild(btn);
+});
+messages.appendChild(menu);
+messages.scrollTop = messages.scrollHeight;
+}
+
+function showQuestionMenu(catId) {
+const cat = chatbotData.categories.find(c => c.id === catId);
+if (!cat) return;
+appendMsg('Bạn chọn <strong>' + cat.icon + ' ' + cat.name + '</strong>. Dưới đây là các câu hỏi phổ biến:', 'bot');
+const messages = document.getElementById('chatbotMessages');
+const menu = document.createElement('div');
+menu.className = 'chat-options';
+cat.questions.forEach((q, idx) => {
+const btn = document.createElement('button');
+btn.className = 'chat-option';
+btn.textContent = q.q;
+btn.onclick = () => showAnswer(catId, idx);
+menu.appendChild(btn);
+});
+const backBtn = document.createElement('button');
+backBtn.className = 'chat-option';
+backBtn.innerHTML = '🔙 Quay lại menu chính';
+backBtn.onclick = () => { appendMsg('Bạn muốn xem chủ đề nào?', 'bot'); showCategoryMenu(); };
+menu.appendChild(backBtn);
+messages.appendChild(menu);
+messages.scrollTop = messages.scrollHeight;
+}
+
+function showAnswer(catId, qIdx) {
+const cat = chatbotData.categories.find(c => c.id === catId);
+if (!cat) return;
+const q = cat.questions[qIdx];
+if (!q) return;
+appendMsg(q.a, 'bot');
+
+const messages = document.getElementById('chatbotMessages');
+const menu = document.createElement('div');
+menu.className = 'chat-options';
+const backCatBtn = document.createElement('button');
+backCatBtn.className = 'chat-option';
+backCatBtn.innerHTML = '🔙 Quay lại chủ đề ' + cat.name;
+backCatBtn.onclick = () => showQuestionMenu(catId);
+menu.appendChild(backCatBtn);
+
+const mainMenuBtn = document.createElement('button');
+mainMenuBtn.className = 'chat-option';
+mainMenuBtn.innerHTML = '🏠 Về menu chính';
+mainMenuBtn.onclick = () => { appendMsg('Bạn muốn xem chủ đề nào?', 'bot'); showCategoryMenu(); };
+menu.appendChild(mainMenuBtn);
+
+const zaloBtn = document.createElement('button');
+zaloBtn.className = 'chat-option';
+zaloBtn.innerHTML = '💬 Nhắn Zalo tư vấn thêm';
+zaloBtn.onclick = () => window.open(ZALO_URL, '_blank');
+menu.appendChild(zaloBtn);
+
+messages.appendChild(menu);
+messages.scrollTop = messages.scrollHeight;
+}
+
+function normalizeText(s) {
+return s.toLowerCase()
+.normalize('NFD').replace(/[̀-ͯ]/g, '')
+.replace(/[^a-z0-9\s]/g, ' ')
+.replace(/\s+/g, ' ')
+.trim();
+}
+
+function findBestMatch(userInput) {
+const normalized = normalizeText(userInput);
+if (!normalized) return null;
+let best = null;
+let bestScore = 0;
+chatbotData.categories.forEach(cat => {
+cat.questions.forEach(q => {
+let score = 0;
+q.keywords.forEach(kw => {
+const nk = normalizeText(kw);
+if (normalized.includes(nk)) score += nk.length;
+});
+if (score > bestScore) {
+bestScore = score;
+best = q;
+}
+});
+});
+return bestScore >= 3 ? best : null;
+}
+
+function sendChatMessage() {
+const input = document.getElementById('chatbotInput');
+const text = input.value.trim();
+if (!text) return;
+appendMsg(text, 'user');
+input.value = '';
+
+setTimeout(() => {
+const match = findBestMatch(text);
+if (match) {
+appendMsg(match.a, 'bot');
+const messages = document.getElementById('chatbotMessages');
+const menu = document.createElement('div');
+menu.className = 'chat-options';
+const mainMenuBtn = document.createElement('button');
+mainMenuBtn.className = 'chat-option';
+mainMenuBtn.innerHTML = '🏠 Về menu chính';
+mainMenuBtn.onclick = () => { appendMsg('Bạn muốn xem chủ đề nào?', 'bot'); showCategoryMenu(); };
+menu.appendChild(mainMenuBtn);
+const zaloBtn = document.createElement('button');
+zaloBtn.className = 'chat-option';
+zaloBtn.innerHTML = '💬 Nhắn Zalo tư vấn thêm';
+zaloBtn.onclick = () => window.open(ZALO_URL, '_blank');
+menu.appendChild(zaloBtn);
+messages.appendChild(menu);
+messages.scrollTop = messages.scrollHeight;
+} else {
+appendMsg('Mình chưa có câu trả lời cho câu này. Bạn vui lòng nhắn Zalo hoặc Messenger để Tâm Như tư vấn trực tiếp nha:', 'bot');
+const messages = document.getElementById('chatbotMessages');
+const fallback = document.createElement('div');
+fallback.className = 'chat-fallback-btns';
+fallback.innerHTML = '<a href="' + ZALO_URL + '" target="_blank" class="chat-fallback-btn zalo">💬 Nhắn Zalo</a><a href="' + MESSENGER_URL + '" target="_blank" class="chat-fallback-btn messenger">💬 Messenger</a>';
+messages.appendChild(fallback);
+const menu = document.createElement('div');
+menu.className = 'chat-options';
+const mainMenuBtn = document.createElement('button');
+mainMenuBtn.className = 'chat-option';
+mainMenuBtn.innerHTML = '🏠 Hoặc xem lại menu';
+mainMenuBtn.onclick = () => showCategoryMenu();
+menu.appendChild(mainMenuBtn);
+messages.appendChild(menu);
+messages.scrollTop = messages.scrollHeight;
+}
+}, 400);
+}
+</script>
+</body>
+</html>
